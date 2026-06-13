@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "title": "Corporate Website",
+    "description": "A clean company website with strong service pages, fast loading, and clear contact paths.",
+    "category": "Website Design",
+    "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop"
+  },
+  {
+    "id": 2,
+    "title": "Operations Dashboard",
+    "description": "A management dashboard for customers, tasks, reports, and team activity in one place.",
+    "category": "Software Platform",
+    "image": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&h=400&fit=crop"
+  },
+  {
+    "id": 3,
+    "title": "Cloud Deployment",
+    "description": "Hosting, deployment, backups, and monitoring for a growing web platform.",
+    "category": "Cloud & DevOps",
+    "image": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&h=400&fit=crop"
+  },
+  {
+    "id": 4,
+    "title": "Workflow System",
+    "description": "A web tool for tracking requests, assignments, delivery status, and performance.",
+    "category": "Automation",
+    "image": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&h=400&fit=crop"
+  },
+  {
+    "id": 5,
+    "title": "Education Portal",
+    "description": "A learning portal with courses, student progress, announcements, and admin tools.",
+    "category": "Web Platform",
+    "image": "https://images.pexels.com/photos/4144222/pexels-photo-4144222.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop"
+  },
+  {
+    "id": 6,
+    "title": "Security Review",
+    "description": "A practical review of hosting, access, backups, and website security improvements.",
+    "category": "Security",
+    "image": "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&h=400&fit=crop"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "Ahmad Rahimi",
+    "role": "Founder & Solutions Lead",
+    "bio": "Leads client strategy, product planning, and delivery with a focus on practical business outcomes.",
+    "image": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 2,
+    "name": "Farid Karimi",
+    "role": "Technical Architect",
+    "bio": "Designs secure application architecture, cloud deployment, and scalable backend systems.",
+    "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 3,
+    "name": "Laila Azizi",
+    "role": "UI/UX Designer",
+    "bio": "Creates clear, professional interfaces that help customers understand and use digital services.",
+    "image": "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop"
+  },
+  {
+    "id": 4,
+    "name": "Omid Noori",
+    "role": "Full-Stack Developer",
+    "bio": "Builds responsive frontends, reliable APIs, dashboards, and integrations for business platforms.",
+    "image": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&h=400&fit=crop"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "title": "Website Design",
+    "description": "Modern responsive websites that present your business clearly, build trust, and help customers contact you.",
+    "icon": "code-slash"
+  },
+  {
+    "id": 2,
+    "title": "Custom Software",
+    "description": "Dashboards, portals, booking systems, and internal tools designed around the way your team works.",
+    "icon": "diagram-3"
+  },
+  {
+    "id": 3,
+    "title": "Mobile Apps",
+    "description": "Simple, reliable mobile experiences for customers, staff, and field teams.",
+    "icon": "phone"
+  },
+  {
+    "id": 4,
+    "title": "UI/UX Design",
+    "description": "Clean layouts, clear user journeys, and polished interfaces that make your product easier to use.",
+    "icon": "palette"
+  },
+  {
+    "id": 5,
+    "title": "Dashboards",
+    "description": "Reports and analytics screens that turn business data into decisions your team can act on.",
+    "icon": "graph-up"
+  },
+  {
+    "id": 6,
+    "title": "Cloud & Security",
+    "description": "Deployment, hosting, backups, monitoring, and security setup for reliable digital products.",
+    "icon": "shield-check"
+  }
+]

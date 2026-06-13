@@ -1,0 +1,20 @@
+{
+  "name": "company-website-backend",
+  "version": "1.0.0",
+  "description": "REST API for company website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "dev": "node --no-warnings --watch server.js",
+    "db:setup": "node scripts/setup-postgres.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^4.21.2",
+    "pg": "^8.21.0"
+  }
+}
