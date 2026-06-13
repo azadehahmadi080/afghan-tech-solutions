@@ -1,29 +1,55 @@
-# NexusTech Company Website
+# Afghan Tech Solutions Website
 
-A full-stack company website built with **React** (frontend) and **Node.js/Express** (backend). Features a modern, responsive design with REST API integration for dynamic content.
+A full-stack company website for **Afghan Tech Solutions**, built with React, Node.js, Express, and PostgreSQL.
+
+The website presents company services, projects, team information, and a contact form. Services, projects, team members, and contact messages are stored in the database.
+
+## Features
+
+- Modern responsive company website
+- Home, About, Services, Projects, and Contact pages
+- REST API for website content
+- PostgreSQL database support
+- Contact form submissions saved to the database
+- Frontend API proxy for local development
+- Production-ready environment variable setup
+
+## Tech Stack
+
+**Frontend**
+- React 18
+- React Router
+- Bootstrap 5
+- React Bootstrap
+- Bootstrap Icons
+- Vite
+
+**Backend**
+- Node.js
+- Express
+- PostgreSQL
+- `pg`
+- `dotenv`
 
 ## Project Structure
 
-```
+```text
 company-website/
 ├── backend/
-│   ├── data/              # JSON data files
-│   │   ├── services.json
-│   │   ├── projects.json
-│   │   └── team.json
-│   ├── routes/            # API route handlers
-│   │   ├── services.js
-│   │   ├── projects.js
-│   │   ├── team.js
-│   │   └── contact.js
-│   ├── server.js          # Express entry point
+│   ├── data/                  # Seed data used for initial database setup
+│   ├── routes/                # API route handlers
+│   ├── scripts/
+│   │   └── setup-postgres.js  # Creates tables and seeds PostgreSQL
+│   ├── db.js                  # Database adapter
+│   ├── schema.sql             # PostgreSQL table schema
+│   ├── server.js              # Express server
+│   ├── .env.example           # Example backend environment variables
 │   └── package.json
 ├── frontend/
-│   ├── public/
 │   ├── src/
-│   │   ├── api/           # API client functions
-│   │   ├── components/    # Reusable UI components
-│   │   ├── pages/         # Page components
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── pages/
 │   │   ├── App.jsx
 │   │   ├── main.jsx
 │   │   └── index.css
@@ -34,155 +60,137 @@ company-website/
 └── README.md
 ```
 
-## Tech Stack
+## Local Setup
 
-### Frontend
-- React 18
-- React Router 6
-- Bootstrap 5 + React Bootstrap
-- Bootstrap Icons
-- Vite
-
-### Backend
-- Node.js
-- Express.js
-- CORS
-- JSON file-based data (no database)
-
-## Prerequisites
-
-- [Node.js](https://nodejs.org/) v18 or higher
-- npm (comes with Node.js)
-
-## Setup Instructions
-
-### 1. Clone the repository
-
-```bash
-git clone <repository-url>
-cd company-website
-```
-
-### 2. Install backend dependencies
+Install dependencies:
 
 ```bash
 cd backend
 npm install
-```
 
-### 3. Install frontend dependencies
-
-```bash
 cd ../frontend
 npm install
 ```
 
-### 4. Start the backend server
-
-From the `backend` directory:
+Create the backend environment file:
 
 ```bash
-npm start
+cd ../backend
+cp .env.example .env
 ```
 
-The API will be available at **http://localhost:5000**
+Update `backend/.env` with your PostgreSQL connection:
 
-For development with auto-restart (Node.js 18+):
+```env
+DATABASE_URL=postgres://ats_user:YOUR_PASSWORD@localhost:5432/company_website
+PORT=5000
+```
+
+Create database tables and seed starter content:
+
+```bash
+npm run db:setup
+```
+
+Start the backend:
 
 ```bash
 npm run dev
 ```
 
-### 5. Start the frontend dev server
-
-Open a new terminal, navigate to the `frontend` directory:
+Start the frontend in another terminal:
 
 ```bash
 cd frontend
 npm run dev
 ```
 
-The website will be available at **http://localhost:3000**
+Local URLs:
 
-> The frontend dev server proxies `/api` requests to the backend on port 5000.
+```text
+Frontend: http://127.0.0.1:3000
+Backend:  http://127.0.0.1:5000
+```
+
+## Database Tables
+
+The PostgreSQL setup creates:
+
+- `services`
+- `projects`
+- `team_members`
+- `contact_messages`
+
+Contact form submissions are saved in `contact_messages`.
 
 ## API Endpoints
 
-| Method | Endpoint         | Description                    |
-|--------|------------------|--------------------------------|
-| GET    | `/api/health`    | Health check                   |
-| GET    | `/api/services`  | List all services              |
-| GET    | `/api/projects`  | List all projects              |
-| GET    | `/api/team`      | List all team members          |
-| POST   | `/api/contact`   | Submit contact form            |
+| Method | Endpoint        | Description |
+|--------|-----------------|-------------|
+| GET    | `/api/health`   | Backend health check |
+| GET    | `/api/services` | Website services |
+| GET    | `/api/projects` | Portfolio projects |
+| GET    | `/api/team`     | Team members |
+| POST   | `/api/contact`  | Save a contact form message |
 
-### Contact Form Request Body
-
-```json
-{
-  "name": "John Doe",
-  "email": "john@example.com",
-  "subject": "Project Inquiry",
-  "message": "I'd like to discuss a new project."
-}
-```
-
-### Contact Form Response
+Example contact request:
 
 ```json
 {
-  "success": true,
-  "message": "Thank you for reaching out! We will get back to you within 24 hours."
+  "name": "Ahmad Rahimi",
+  "email": "ahmad@example.com",
+  "subject": "Website project",
+  "message": "I want to discuss a company website."
 }
 ```
 
-## Pages
+## Environment Variables
 
-| Route        | Description                                              |
-|--------------|----------------------------------------------------------|
-| `/`          | Home — hero, intro, services/projects preview, CTA       |
-| `/about`     | Company story, values, and team section                  |
-| `/services`  | Full services list fetched from API                      |
-| `/projects`  | Full projects portfolio fetched from API                   |
-| `/contact`   | Contact form and company information                     |
+Backend:
 
-## Components
+| Variable | Description |
+|----------|-------------|
+| `DATABASE_URL` | PostgreSQL connection string |
+| `PORT` | Backend server port |
 
-- **Navbar** — Responsive navigation with active link highlighting
-- **Hero** — Landing hero section with stats and call-to-action
-- **ServiceCard** — Service display card with icon
-- **ProjectCard** — Project showcase card with image and category
-- **TeamCard** — Team member profile card
-- **ContactForm** — Form with validation and API submission
-- **Footer** — Site footer with links and contact info
+Frontend:
+
+| Variable | Description |
+|----------|-------------|
+| `VITE_API_URL` | API base URL for deployed frontend |
+
+For local development, the frontend uses `/api` and Vite proxies requests to `http://localhost:5000`.
+
+For deployment, set `VITE_API_URL` to your deployed backend API:
+
+```env
+VITE_API_URL=https://your-backend-url.com/api
+```
 
 ## Production Build
 
-Build the frontend for production:
+Build the frontend:
 
 ```bash
 cd frontend
 npm run build
 ```
 
-Preview the production build locally:
+Preview the build:
 
 ```bash
 npm run preview
 ```
 
-## Environment Variables
+## Deployment Notes
 
-| Variable       | Default | Description              |
-|----------------|---------|--------------------------|
-| `PORT`         | `5000`  | Backend server port      |
-| `VITE_API_URL` | `/api`  | Frontend API base URL    |
+Recommended hosting:
 
-To point the frontend at a remote API, create `frontend/.env`:
+- Frontend: Vercel or Netlify
+- Backend: Render, Railway, Fly.io, or VPS
+- Database: Neon, Supabase, Railway PostgreSQL, or Render PostgreSQL
 
-```
-VITE_API_URL=http://your-api-host:5000/api
-```
+Never commit real `.env` files or database passwords to GitHub. Use hosting dashboard environment variables for production secrets.
 
 ## License
 
